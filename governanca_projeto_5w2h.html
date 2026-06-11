@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Governança Eleva 2026 · Painel Oficial</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g900:#001A13;--g800:#002E22;--g700:#004D3C;--g600:#006650;
+  --g500:#007A5C;--g400:#00A878;--g300:#33C49A;--g200:#B3E0D2;
+  --g100:#E6F7F2;--g050:#F2FAF7;
+  --amber:#F5A623;--amberL:#FFF7E6;--amberD:#B37200;
+  --red:#C0392B;--white:#FFFFFF;
+  --text:#0D1F19;--sub:#2E5246;--muted:#5A8070;--line:#CBE8DF;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:var(--g050);color:var(--text);overflow-x:hidden}
+
+/* ── NAV ─────────────────────────────────── */
+nav{position:sticky;top:0;z-index:200;background:var(--g900);display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(255,255,255,.06)}
+nav::-webkit-scrollbar{display:none}
+.ni{flex-shrink:0;padding:13px 20px;font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.42);cursor:pointer;border-bottom:2px solid transparent;transition:color .18s,border-color .18s;white-space:nowrap}
+.ni:hover,.ni.on{color:var(--g300);border-bottom-color:var(--g400)}
+
+/* ── HERO ────────────────────────────────── */
+.hero{background:linear-gradient(140deg,var(--g900) 0%,var(--g700) 100%);padding:68px 64px 56px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(0,168,120,.22) 0%,transparent 68%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-60px;left:80px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(0,168,120,.1) 0%,transparent 68%);pointer-events:none}
+.h-eye{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--g300);margin-bottom:14px;opacity:0;animation:fu .5s ease forwards .1s}
+.h-title{font-size:clamp(30px,4.5vw,56px);font-weight:900;color:var(--white);line-height:1.06;letter-spacing:-.025em;margin-bottom:14px;opacity:0;animation:fu .5s ease forwards .2s}
+.h-title em{color:var(--g300);font-style:normal}
+.h-sub{font-size:14.5px;font-weight:300;color:var(--g200);max-width:560px;line-height:1.72;opacity:0;animation:fu .5s ease forwards .3s}
+.h-pills{display:flex;gap:10px;margin-top:32px;flex-wrap:wrap;opacity:0;animation:fu .5s ease forwards .4s}
+.pill{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);border-radius:100px;padding:6px 14px;font-size:11.5px;color:var(--g200)}
+.pill strong{color:var(--white);font-weight:600}
+.pd{width:6px;height:6px;border-radius:50%;background:var(--g400);flex-shrink:0}
+.pd.a{background:var(--amber)}.pd.g{background:#4ade80}
+
+/* ── STATUS BAR ──────────────────────────── */
+.sbar{background:var(--g700);padding:18px 64px;display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.si{display:flex;flex-direction:column;gap:2px}
+.sv{font-size:22px;font-weight:800;color:var(--white)}
+.sv.a{color:var(--amber)}
+.sk{font-size:10.5px;color:var(--g200);font-weight:400}
+.ss{width:1px;height:32px;background:rgba(255,255,255,.12);flex-shrink:0}
+.pb{flex:1;min-width:160px}
+.pl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--g200);margin-bottom:6px}
+.pbar{height:5px;background:rgba(255,255,255,.1);border-radius:100px;overflow:hidden}
+.pfill{height:100%;background:linear-gradient(to right,var(--g400),var(--amber));border-radius:100px;animation:pIn 1s ease forwards .7s;width:0}
+@keyframes pIn{to{width:10%}}
+
+/* ── SECTION BASE ────────────────────────── */
+.sec{padding:56px 64px}
+.sec.alt{background:var(--white)}
+.sec.dark{background:var(--g800);padding:56px 64px}
+.sec-lbl{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--g500);margin-bottom:7px}
+.sec.dark .sec-lbl{color:var(--g300)}
+.sec-title{font-size:25px;font-weight:800;color:var(--g800);margin-bottom:32px;line-height:1.2}
+.sec.dark .sec-title{color:var(--white)}
+
+/* ── ALERT BOX ───────────────────────────── */
+.alert{border-radius:10px;padding:13px 18px;margin-bottom:24px;display:flex;gap:11px;align-items:flex-start}
+.alert.amber{background:var(--amberL);border:1px solid rgba(245,166,35,.3)}
+.alert.green{background:var(--g100);border:1px solid var(--g200)}
+.alert.dark-green{background:rgba(0,168,120,.1);border:1px solid rgba(0,168,120,.25)}
+.al-icon{font-size:15px;flex-shrink:0;line-height:1.5}
+.al-text{font-size:12px;color:var(--sub);line-height:1.65}
+.al-text strong{color:var(--g800);font-weight:700}
+.sec.dark .al-text{color:var(--g200)}
+.sec.dark .al-text strong{color:var(--white)}
+
+/* ── EDIT BANNER ─────────────────────────── */
+.edit-banner{background:var(--amberL);border:1px solid rgba(245,166,35,.35);border-radius:9px;padding:11px 16px;margin-bottom:24px;font-size:11.5px;color:var(--amberD);display:flex;align-items:center;gap:9px;font-weight:500}
+
+/* ── 5W2H GRID ───────────────────────────── */
+.w2h-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.wc{background:var(--white);border-radius:13px;padding:24px;border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.04);transition:box-shadow .2s,transform .2s;opacity:0;animation:fu .4s ease forwards}
+.wc:hover{box-shadow:0 6px 22px rgba(0,0,0,.08);transform:translateY(-2px)}
+.wc:nth-child(1){animation-delay:.04s}.wc:nth-child(2){animation-delay:.09s}.wc:nth-child(3){animation-delay:.14s}.wc:nth-child(4){animation-delay:.19s}.wc:nth-child(5){animation-delay:.24s}.wc:nth-child(6){animation-delay:.29s}.wc:nth-child(7){animation-delay:.34s}
+.wb{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:9px;font-size:12px;font-weight:800;margin-bottom:14px}
+.b1{background:#E6F7F2;color:#004D3C}.b2{background:#D6F0E8;color:#003C2F}.b3{background:#FFF3E0;color:#8B4500}.b4{background:#E6F7F2;color:#007A5C}.b5{background:#FFE8CC;color:#8B3000}.bh1{background:#CCF0E5;color:#003C2F}.bh2{background:#EAF6F1;color:#007A5C}
+.wq{font-size:16px;font-weight:700;color:var(--g800);margin-bottom:3px}
+.wlbl{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:11px}
+.elist{list-style:none;display:flex;flex-direction:column;gap:3px}
+.ei{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;line-height:1.6;color:var(--sub)}
+.ei::before{content:'→';color:var(--g400);font-size:11px;line-height:1.8;flex-shrink:0}
+.et{flex:1;outline:none;border-radius:4px;padding:1px 4px;transition:background .15s}
+.et:focus{background:var(--g100);outline:2px solid var(--g400)}
+.et:hover:not(:focus){background:var(--g050)}
+.eadd{margin-top:8px;font-size:11px;color:var(--g500);cursor:pointer;display:flex;align-items:center;gap:4px;font-weight:600;opacity:0;transition:opacity .2s}
+.wc:hover .eadd{opacity:1}
+.eadd:hover{color:var(--g400)}
+
+/* ── TIMELINE ────────────────────────────── */
+.tl{position:relative;padding-left:48px}
+.tl-line{position:absolute;left:8px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.09)}
+.tl-fill{position:absolute;left:0;top:0;width:100%;background:linear-gradient(to bottom,var(--g400),var(--g600));animation:lG 1.4s ease forwards .4s;height:0}
+@keyframes lG{to{height:100%}}
+.tli{position:relative;margin-bottom:24px;opacity:0;animation:fu .4s ease forwards}
+.tli:nth-child(1){animation-delay:.12s}.tli:nth-child(2){animation-delay:.2s}.tli:nth-child(3){animation-delay:.28s}.tli:nth-child(4){animation-delay:.36s}.tli:nth-child(5){animation-delay:.44s}.tli:nth-child(6){animation-delay:.52s}.tli:nth-child(7){animation-delay:.6s}.tli:nth-child(8){animation-delay:.68s}
+.tli:last-child{margin-bottom:0}
+.tdot{position:absolute;left:-43px;top:16px;width:11px;height:11px;border-radius:50%;border:2px solid var(--g400);background:var(--g800);z-index:2}
+.tli.done .tdot{background:var(--g400)}
+.tli.now .tdot{background:var(--amber);border-color:var(--amber);animation:glow 2s ease infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 4px rgba(245,166,35,.2)}50%{box-shadow:0 0 0 9px rgba(245,166,35,.07)}}
+.tbox{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:18px 20px;transition:background .2s}
+.tli.now .tbox{background:rgba(245,166,35,.07);border-color:rgba(245,166,35,.2)}
+.tbox:hover{background:rgba(255,255,255,.08)}
+.thead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.ttitle{font-size:13.5px;font-weight:700;color:var(--white);line-height:1.3}
+.tphase{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g300);display:block;margin-bottom:2px}
+.tphase.a{color:var(--amber)}
+.tdate{font-size:11px;font-weight:600;padding:3px 11px;border-radius:100px;white-space:nowrap;flex-shrink:0}
+.td-done{background:rgba(0,168,120,.15);color:var(--g300)}
+.td-now{background:rgba(245,166,35,.18);color:var(--amber)}
+.td-next{background:rgba(255,255,255,.07);color:rgba(255,255,255,.42)}
+.tasks{list-style:none;display:flex;flex-direction:column;gap:5px}
+.task{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:rgba(255,255,255,.58);line-height:1.5}
+.task.ck{color:rgba(255,255,255,.28);text-decoration:line-through}
+.tic{flex-shrink:0;width:16px;height:16px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;margin-top:1px}
+.ic-d{background:rgba(0,168,120,.2);color:var(--g300)}
+.ic-n{background:rgba(245,166,35,.2);color:var(--amber)}
+.ic-f{background:rgba(255,255,255,.07);color:rgba(255,255,255,.28)}
+.sub-tasks{margin:5px 0 0 24px;display:flex;flex-direction:column;gap:3px}
+.st{font-size:11px;color:rgba(255,255,255,.38);line-height:1.5;display:flex;align-items:flex-start;gap:5px}
+.st::before{content:'·';color:var(--g300);flex-shrink:0}
+.tdeliv{margin-top:11px;padding-top:11px;border-top:1px solid rgba(255,255,255,.06);font-size:11px;color:rgba(255,255,255,.35);display:flex;align-items:center;gap:6px}
+.tdeliv strong{color:rgba(255,255,255,.58);font-weight:600}
+
+/* ── RITOS GRID ──────────────────────────── */
+.ritos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.rito-card{background:var(--white);border-radius:12px;padding:18px 20px;border:1px solid var(--line);border-left:4px solid var(--g400)}
+.rito-card.excep{border-left-color:var(--amber)}
+.rito-card.inst{border-left-color:var(--g600)}
+.rito-num{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+.rito-name{font-size:13px;font-weight:700;color:var(--g800);margin-bottom:6px;line-height:1.3}
+.rito-freq{display:inline-flex;align-items:center;gap:5px;background:var(--g100);color:var(--g600);font-size:10.5px;font-weight:600;padding:3px 10px;border-radius:100px;margin-bottom:8px}
+.rito-body{font-size:11.5px;color:var(--sub);line-height:1.6}
+.rito-rule{margin-top:6px;padding-top:6px;border-top:1px solid var(--line);font-size:11px;font-weight:600;color:var(--g500);display:flex;align-items:center;gap:5px}
+.rito-rule.amber{color:var(--amberD)}
+
+/* ── NORMA / CHANGE MGT ──────────────────── */
+.phases-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.phase-card{background:var(--g100);border-radius:12px;padding:20px;border:1px solid var(--g200);position:relative;overflow:hidden}
+.phase-num{position:absolute;top:14px;right:16px;font-size:36px;font-weight:900;color:rgba(0,100,80,.08);line-height:1}
+.phase-tag{font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--g500);margin-bottom:6px}
+.phase-title{font-size:13.5px;font-weight:700;color:var(--g800);margin-bottom:8px;line-height:1.3}
+.phase-list{list-style:none;display:flex;flex-direction:column;gap:4px}
+.phase-list li{font-size:12px;color:var(--sub);padding-left:12px;position:relative;line-height:1.55}
+.phase-list li::before{content:'•';position:absolute;left:0;color:var(--g400);font-weight:700}
+
+/* ── COMM TABLE ──────────────────────────── */
+.ct{width:100%;border-collapse:collapse;font-size:12px}
+.ct th{background:var(--g800);color:var(--white);font-weight:700;padding:11px 13px;text-align:left;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.ct th:first-child{border-radius:8px 0 0 0}.ct th:last-child{border-radius:0 8px 0 0}
+.ct td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55;color:var(--sub)}
+.ct tr:last-child td{border-bottom:none}
+.ct tr:nth-child(even) td{background:var(--g050)}
+.ct tr:hover td{background:var(--g100)}
+.ctag{display:inline-block;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:700}
+.ct-urg{background:#FFE8CC;color:#7A3A00}.ct-hi{background:#D6F0E8;color:#004D3C}.ct-md{background:#E6F7F2;color:#007A5C}.ct-lo{background:#F0F0F0;color:#444}
+.wp{display:inline-block;background:var(--g100);color:var(--g700);padding:2px 7px;border-radius:5px;font-size:10.5px;font-weight:600;margin:1px 1px 1px 0}
+
+/* ── SERVICE PROFILE ─────────────────────── */
+.srv-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.srv-card{background:var(--g050);border-radius:12px;padding:22px;border:1px solid var(--line)}
+.srv-card.full{grid-column:1/-1}
+.srv-card.dark-card{background:var(--g800);border-color:rgba(255,255,255,.08)}
+.sc-title{font-size:13px;font-weight:700;color:var(--g800);margin-bottom:3px;display:flex;align-items:center;gap:8px}
+.srv-card.dark-card .sc-title{color:var(--white)}
+.sc-icon{width:26px;height:26px;border-radius:6px;background:var(--g200);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.sc-lbl{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.sc-list{list-style:none;display:flex;flex-direction:column;gap:5px}
+.sc-list li{font-size:12px;color:var(--sub);line-height:1.6;padding-left:13px;position:relative}
+.sc-list li::before{content:'•';position:absolute;left:0;color:var(--g400)}
+.sc-list li strong{color:var(--g800);font-weight:600}
+.srv-card.dark-card .sc-list li{color:var(--g200)}
+.srv-card.dark-card .sc-list li strong{color:var(--white)}
+.flow{display:flex;flex-direction:column;gap:7px}
+.fstep{display:flex;align-items:flex-start;gap:10px}
+.fnum{flex-shrink:0;width:20px;height:20px;border-radius:50%;background:var(--g500);color:var(--white);font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ftxt{font-size:12px;color:var(--sub);line-height:1.5;padding-top:2px}
+.ftxt strong{color:var(--g800);font-weight:600}
+.exc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{background:var(--g100);border:1px solid var(--g200);border-radius:7px;padding:5px 10px;font-size:11.5px;color:var(--g700);font-weight:500}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:5px 20px}
+.cli{font-size:12px;color:var(--sub);line-height:1.55;padding-left:18px;position:relative}
+.cli::before{content:'☐';position:absolute;left:0;color:var(--g500);font-size:12px}
+
+/* ── FOOTER ──────────────────────────────── */
+.footer{background:var(--g900);padding:20px 64px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ft{font-size:10.5px;color:rgba(255,255,255,.3)}
+
+/* ── ANIMS ───────────────────────────────── */
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:700px){
+  .hero,.sbar,.sec,.sec.alt,.sec.dark,.footer{padding-left:20px;padding-right:20px}
+  .w2h-grid,.ritos-grid,.phases-grid,.srv-grid{grid-template-columns:1fr}
+  .srv-card.full{grid-column:1}.checklist{grid-template-columns:1fr}
+  .ct{display:block;overflow-x:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="top">
+  <div class="ni on" onclick="goTo('hero')">Início</div>
+  <div class="ni" onclick="goTo('w2h')">5W2H</div>
+  <div class="ni" onclick="goTo('timeline')">Timeline</div>
+  <div class="ni" onclick="goTo('ritos')">21 Ritos</div>
+  <div class="ni" onclick="goTo('change')">Change Mgmt</div>
+  <div class="ni" onclick="goTo('comm')">Comunicação &amp; Sensibilização</div>
+  <div class="ni" onclick="goTo('service')">Service / Assessoria</div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <p class="h-eye">Unicred Eleva · Governança Interna 2026 / 2027</p>
+  <h1 class="h-title">Projeto de <em>Governança</em><br>& Ritos de Trabalho</h1>
+  <p class="h-sub">Formalização das deliberações, fluxos e regras de gestão a partir de maio de 2026. Implantação com entrada em vigor em julho/2026 e lançamento para agências em agosto. Cronograma revisado em 29/05. Documento vivo — editável e rastreável.</p>
+  <div class="h-pills">
+    <div class="pill"><span class="pd g"></span><strong>Status:</strong>&nbsp;Em andamento</div>
+    <div class="pill"><span class="pd a"></span><strong>Go-live:</strong>&nbsp;21/07/2026</div>
+    <div class="pill"><span class="pd"></span><strong>Versão:</strong>&nbsp;3.0 — Escopo definitivo</div>
+    <div class="pill"><span class="pd"></span><strong>Fóruns:</strong>&nbsp;22 ritos mapeados</div>
+  </div>
+</header>
+
+<!-- STATUS BAR -->
+<div class="sbar">
+  <div class="si"><span class="sv">10</span><span class="sk">Etapas do projeto</span></div>
+  <div class="ss"></div>
+  <div class="si"><span class="sv a">1</span><span class="sk">Etapa atual</span></div>
+  <div class="ss"></div>
+  <div class="si"><span class="sv">21 Jul</span><span class="sk">Data do go-live</span></div>
+  <div class="ss"></div>
+  <div class="si"><span class="sv">22</span><span class="sk">Ritos formalizados</span></div>
+  <div class="ss"></div>
+  <div class="si"><span class="sv">5</span><span class="sk">Fases change mgmt</span></div>
+  <div class="ss"></div>
+  <div class="pb">
+    <div class="pl"><span>Progresso geral</span><span>22%</span></div>
+    <div class="pbar"><div class="pfill"></div></div>
+  </div>
+</div>
+
+<!-- 5W2H -->
+<section class="sec" id="w2h">
+  <p class="sec-lbl">Estrutura do Projeto</p>
+  <h2 class="sec-title">5W2H — Clique nos itens para editar</h2>
+  <div class="edit-banner">✏️&nbsp;&nbsp;<strong>Modo de edição ativo.</strong> Clique em qualquer texto para editar. Enter cria nova linha. Backspace em linha vazia remove o item.
+  </div>
+  <div class="w2h-grid">
+
+    <div class="wc">
+      <div class="wb b1">W1</div><div class="wq">What?</div><div class="wlbl">O quê</div>
+      <ul class="elist" id="lw1">
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Formalização da governança interna da Unicred Eleva</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Definição de 22 ritos, fóruns e fluxos de deliberação</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Regras de acesso à agenda da Diretoria (D-15, canal único)</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Padronização de pautas, atas assinadas e encaminhamentos</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Redação da Norma Local Unicred Eleva — Ritos e Governança</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Perfil Assessoria Executiva no Service (canal único)</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Curadoria descentralizada Unitalks / Vídeos UBR por área</span></li>
+      </ul>
+      <div class="eadd" onclick="addItem('lw1')">+ adicionar item</div>
+    </div>
+
+    <div class="wc">
+      <div class="wb b2">W2</div><div class="wq">Why?</div><div class="wlbl">Por quê</div>
+      <ul class="elist" id="lw2">
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Evitar uso indevido da agenda da Diretoria</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Garantir decisões no fórum correto, pela alçada certa</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Eliminar retrabalho e sobreposição de papéis</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Dar rastreabilidade e clareza às deliberações</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Suportar a execução do Planejamento Estratégico 2026/2027</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Profissionalizar o papel da Assessoria Executiva</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Criar cultura de governança sólida e sustentável</span></li>
+      </ul>
+      <div class="eadd" onclick="addItem('lw2')">+ adicionar item</div>
+    </div>
+
+    <div class="wc">
+      <div class="wb b3">W3</div><div class="wq">Who?</div><div class="wlbl">Quem</div>
+      <ul class="elist" id="lw3">
+        <li class="ei"><span class="et" contenteditable spellcheck="false"><strong>Responsável geral:</strong> Diretoria Executiva</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false"><strong>Agenda / Service:</strong> Daiane Haiduck da Silva</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false"><strong>DIREX / CONSAD / COMEX:</strong> Geovani Gelatti</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false"><strong>Comitê de Crédito:</strong> Fernanda Regina Unser</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false"><strong>Reunião de Gerentes:</strong> Fernanda Regina Unser</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false"><strong>Treinamentos / Imersão:</strong> GP (nomear responsável)</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false"><strong>Comunicação / Portal:</strong> Assessoria + Marketing</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false"><strong>Jurídico / Assinaturas:</strong> Jurídico → Atlas → Pauta Zero</span></li>
+      </ul>
+      <div class="eadd" onclick="addItem('lw3')">+ adicionar item</div>
+    </div>
+
+    <div class="wc">
+      <div class="wb b4">W4</div><div class="wq">Where?</div><div class="wlbl">Onde</div>
+      <ul class="elist" id="lw4">
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Sede — Núcleo Executivo (DIREX, CONSAD, COMEX)</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Atlas — pautas, atas, registros e Pauta Zero de assinaturas</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Service — perfil Assessoria Executiva (canal único de agenda)</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Portal interno — publicação oficial, norma e resumos</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Agências — videoconferência (4h/mês) com pauta no Atlas</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">GP — treinamentos 8h/mês e imersão 12/11/2026</span></li>
+      </ul>
+      <div class="eadd" onclick="addItem('lw4')">+ adicionar item</div>
+    </div>
+
+    <div class="wc">
+      <div class="wb b5">W5</div><div class="wq">When?</div><div class="wlbl">Quando</div>
+      <ul class="elist" id="lw5">
+        <li class="ei"><span class="et" contenteditable spellcheck="false"><strong>Início:</strong> 19/05/2026 — deliberações em vigor</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false"><strong>Reunião de validação:</strong> semana de 26/05/2026</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false"><strong>Reunião de comunicação com líderes:</strong> 02–03/06/2026</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false"><strong>Publicação no portal + Service:</strong> 04–05/06/2026</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false"><strong>Go-live oficial:</strong> 06/06/2026</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false"><strong>1ª revisão:</strong> Agosto/2026 (90 dias)</span></li>
+      </ul>
+      <div class="eadd" onclick="addItem('lw5')">+ adicionar item</div>
+    </div>
+
+    <div class="wc">
+      <div class="wb bh1">H1</div><div class="wq">How?</div><div class="wlbl">Como</div>
+      <ul class="elist" id="lh1">
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Norma Local aprovada pela Diretoria e publicada no portal</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Canal único via Service — Assessoria Executiva (Daiane)</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Pauta Zero semanal para assinaturas em bloco no Atlas</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Pautas construídas colaborativamente no Atlas</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Atas assinadas por todos, timebox 10–15 min/pauta</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Change mgmt em 5 fases progressivas</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false">Quiz de Governança para validar absorção pelos líderes</span></li>
+      </ul>
+      <div class="eadd" onclick="addItem('lh1')">+ adicionar item</div>
+    </div>
+
+    <div class="wc">
+      <div class="wb bh2">H2</div><div class="wq">How much?</div><div class="wlbl">Quanto</div>
+      <ul class="elist" id="lh2">
+        <li class="ei"><span class="et" contenteditable spellcheck="false"><strong>Fóruns:</strong> 22 ritos formalizados</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false"><strong>Video agências:</strong> 4h/mês (todas as agências)</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false"><strong>Video GP / treinamentos:</strong> 8h/mês</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false"><strong>Prazo projeto:</strong> 19/05 → 06/06 (18 dias úteis)</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false"><strong>Fases change mgmt:</strong> 5 etapas progressivas</span></li>
+        <li class="ei"><span class="et" contenteditable spellcheck="false"><strong>Revisão:</strong> trimestral após go-live</span></li>
+      </ul>
+      <div class="eadd" onclick="addItem('lh2')">+ adicionar item</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="sec dark" id="timeline">
+  <p class="sec-lbl">Cronograma Revisado</p>
+  <h2 class="sec-title">Timeline — 29 Mai → Agosto 2026</h2>
+  <div class="alert dark-green">
+    <span class="al-icon">📍</span>
+    <div class="al-text"><strong>Ponto de partida: 29/05/2026.</strong> Cronograma revisado com mais fôlego. Duas novas frentes incorporadas ao escopo: revisão e formalização dos grupos de e-mail e definição do processo de atualização de agendas para novos participantes. O go-live passa para julho, com lançamento para agências em agosto.</div>
+  </div>
+
+  <div class="tl">
+    <div class="tl-line"><div class="tl-fill"></div></div>
+
+    <!-- E1 -->
+    <div class="tli now">
+      <div class="tdot"></div>
+      <div class="tbox">
+        <div class="thead">
+          <div class="ttitle"><span class="tphase a">Etapa 1 — em andamento ◎</span>Consolidação do Escopo e Material de Validação</div>
+          <span class="tdate td-now">29/05 – 06/06</span>
+        </div>
+        <ul class="tasks">
+          <li class="task"><span class="tic ic-n">◎</span>Finalizar documento de governança v3.0 e Guia (PPT)</li>
+          <li class="task"><span class="tic ic-n">◎</span>Preparar apresentação executiva para a Diretoria</li>
+          <li class="task"><span class="tic ic-n">◎</span>Mapear todos os grupos de e-mail existentes e seus participantes atuais</li>
+          <li class="task"><span class="tic ic-n">◎</span>Levantar lista de fóruns × responsáveis × participantes para cruzamento</li>
+          <li class="task"><span class="tic ic-n">◎</span>Iniciar configuração do perfil Service — Assessoria Executiva</li>
+        </ul>
+        <div class="tdeliv">📄 <strong>Entregável:</strong> Material completo de validação + mapeamento de grupos de e-mail</div>
+      </div>
+    </div>
+
+    <!-- E2 -->
+    <div class="tli">
+      <div class="tdot"></div>
+      <div class="tbox">
+        <div class="thead">
+          <div class="ttitle"><span class="tphase">Etapa 2</span>Revisão e Formalização dos Grupos de E-mail</div>
+          <span class="tdate td-next">09 – 20/06</span>
+        </div>
+        <ul class="tasks">
+          <li class="task"><span class="tic ic-f">○</span>Cruzar grupos existentes com os 22 fóruns e ritos formalizados</li>
+          <li class="task"><span class="tic ic-f">○</span>Identificar gaps: fóruns sem grupo, grupos desatualizados ou sem dono</li>
+          <li class="task"><span class="tic ic-f">○</span>Definir responsável por cada grupo (dono do fórum = dono do grupo)</li>
+          <li class="task"><span class="tic ic-f">○</span>Atualizar participantes — remover inativos, incluir titulares corretos</li>
+          <li class="task"><span class="tic ic-f">○</span>Formalizar os grupos revisados na documentação de governança</li>
+          <div class="sub-tasks">
+            <div class="st">Incluir lista de grupos como anexo do Guia de Governança Interna</div>
+            <div class="st">Definir padrão de nomenclatura dos grupos (ex.: GOV.DIREX, GOV.CONSAD)</div>
+          </div>
+        </ul>
+        <div class="tdeliv">📋 <strong>Entregável:</strong> Mapa oficial de grupos de e-mail por fórum + responsáveis nomeados</div>
+      </div>
+    </div>
+
+    <!-- E3 -->
+    <div class="tli">
+      <div class="tdot"></div>
+      <div class="tbox">
+        <div class="thead">
+          <div class="ttitle"><span class="tphase">Etapa 3</span>Processo de Atualização de Agendas e Participantes</div>
+          <span class="tdate td-next">09 – 20/06</span>
+        </div>
+        <ul class="tasks">
+          <li class="task"><span class="tic ic-f">○</span>Mapear o problema atual: novos membros ficam de fora das agendas recorrentes</li>
+          <li class="task"><span class="tic ic-f">○</span>Definir o processo: quem aciona, quem executa, qual o prazo máximo</li>
+          <div class="sub-tasks">
+            <div class="st">Proposta: ao ingressar num fórum, o responsável abre chamado no Service (Assessoria Executiva) para inclusão nos grupos e agendas</div>
+            <div class="st">Assessoria atualiza grupo de e-mail + agenda recorrente em até 2 dias úteis</div>
+            <div class="st">Ao sair: mesmo fluxo — responsável notifica via Service para remoção</div>
+          </div>
+          <li class="task"><span class="tic ic-f">○</span>Configurar no Service: tipo de chamado "Atualização de Agenda/Grupo"</li>
+          <li class="task"><span class="tic ic-f">○</span>Registrar o processo no Guia e publicar na base de conhecimento (ServiceNow)</li>
+          <li class="task"><span class="tic ic-f">○</span>Definir revisão periódica dos grupos (proposta: semestral, na mesma revisão do Guia)</li>
+        </ul>
+        <div class="tdeliv">📋 <strong>Entregável:</strong> Processo documentado de entrada/saída em fóruns + tipo de chamado no Service</div>
+      </div>
+    </div>
+
+    <!-- E4 -->
+    <div class="tli">
+      <div class="tdot"></div>
+      <div class="tbox">
+        <div class="thead">
+          <div class="ttitle"><span class="tphase">Etapa 4</span>Reunião de Validação com a Diretoria</div>
+          <span class="tdate td-next">23 – 27/06</span>
+        </div>
+        <ul class="tasks">
+          <li class="task"><span class="tic ic-f">○</span>Apresentação do projeto completo: governança, grupos de e-mail e processo de agendas</li>
+          <li class="task"><span class="tic ic-f">○</span>Deliberação: nomeação do responsável de treinamentos no GP</li>
+          <li class="task"><span class="tic ic-f">○</span>Deliberação: pontos focais por área para Unitalks / UBR</li>
+          <li class="task"><span class="tic ic-f">○</span>Aprovação do mapa de grupos de e-mail e do processo de atualização</li>
+          <li class="task"><span class="tic ic-f">○</span>Aprovação do Guia de Governança Interna (PPT) e do template de ata</li>
+          <li class="task"><span class="tic ic-f">○</span>Aprovação do fluxo do Service (Assessoria Executiva)</li>
+        </ul>
+        <div class="tdeliv">📋 <strong>Entregável:</strong> Ata de validação assinada + Guia aprovado + grupos formalizados</div>
+      </div>
+    </div>
+
+    <!-- E5 -->
+    <div class="tli">
+      <div class="tdot"></div>
+      <div class="tbox">
+        <div class="thead">
+          <div class="ttitle"><span class="tphase">Etapa 5</span>Ajustes Finais + Publicação de Materiais</div>
+          <span class="tdate td-next">30/06 – 04/07</span>
+        </div>
+        <ul class="tasks">
+          <li class="task"><span class="tic ic-f">○</span>Incorporar deliberações da validação em todos os documentos</li>
+          <li class="task"><span class="tic ic-f">○</span>Finalizar e atualizar todos os grupos de e-mail conforme aprovação</li>
+          <li class="task"><span class="tic ic-f">○</span>Concluir configuração e teste do Service (chamados simulados)</li>
+          <li class="task"><span class="tic ic-f">○</span>Publicar Guia + mapa de grupos no SharePoint e documentos comuns</li>
+          <li class="task"><span class="tic ic-f">○</span>Publicar base de conhecimento no ServiceNow (processo de agendas)</li>
+          <li class="task"><span class="tic ic-f">○</span>Preparar material de comunicação para líderes e agências</li>
+        </ul>
+        <div class="tdeliv">📄 <strong>Entregável:</strong> Todos os materiais publicados · Service testado · grupos atualizados</div>
+      </div>
+    </div>
+
+    <!-- E6 -->
+    <div class="tli">
+      <div class="tdot"></div>
+      <div class="tbox">
+        <div class="thead">
+          <div class="ttitle"><span class="tphase">Etapa 6</span>Transmissão aos Líderes do Núcleo</div>
+          <span class="tdate td-next">07 – 11/07</span>
+        </div>
+        <ul class="tasks">
+          <li class="task"><span class="tic ic-f">○</span>Apresentar o Guia e as novas regras na Reunião de Líderes NE</li>
+          <li class="task"><span class="tic ic-f">○</span>Demonstrar ao vivo o Service (como abrir chamado de agenda)</li>
+          <li class="task"><span class="tic ic-f">○</span>Apresentar o processo de atualização de grupos e agendas</li>
+          <li class="task"><span class="tic ic-f">○</span>Distribuir o Guia e os templates (ata, roteiro de líderes)</li>
+          <li class="task"><span class="tic ic-f">○</span>Registrar dúvidas e encaminhamentos em ata</li>
+        </ul>
+        <div class="tdeliv">📢 <strong>Entregável:</strong> Líderes do núcleo alinhados · materiais distribuídos · ata registrada</div>
+      </div>
+    </div>
+
+    <!-- E7 -->
+    <div class="tli">
+      <div class="tdot"></div>
+      <div class="tbox">
+        <div class="thead">
+          <div class="ttitle"><span class="tphase">Etapa 7</span>Compartilhamento com os Times do Núcleo por Área</div>
+          <span class="tdate td-next">14 – 18/07</span>
+        </div>
+        <ul class="tasks">
+          <li class="task"><span class="tic ic-f">○</span>Cada diretor apresenta o Guia ao time de sua área (reuniões de área)</li>
+          <li class="task"><span class="tic ic-f">○</span>Sensibilização sobre as novas regras de pauta, agenda e excepcionalidades</li>
+          <li class="task"><span class="tic ic-f">○</span>Explicar o processo de entrada/saída em fóruns via Service</li>
+          <li class="task"><span class="tic ic-f">○</span>Confirmar pontos focais Unitalks/UBR por área</li>
+        </ul>
+        <div class="tdeliv">📢 <strong>Entregável:</strong> Times do núcleo alinhados por área</div>
+      </div>
+    </div>
+
+    <!-- E8 -->
+    <div class="tli">
+      <div class="tdot"></div>
+      <div class="tbox">
+        <div class="thead">
+          <div class="ttitle"><span class="tphase">Etapa 8 — 🚀 Go-Live</span>Implantação Oficial + Publicação Geral</div>
+          <span class="tdate td-next">21/07/2026</span>
+        </div>
+        <ul class="tasks">
+          <li class="task"><span class="tic ic-f">○</span>Comunicado oficial assinado pela Diretoria publicado no portal + e-mail geral</li>
+          <li class="task"><span class="tic ic-f">○</span>Service recebe os primeiros chamados de agenda oficialmente</li>
+          <li class="task"><span class="tic ic-f">○</span>DIREX — Pauta Zero de assinaturas + check-in estratégico em vigor</li>
+          <li class="task"><span class="tic ic-f">○</span>Comitê de Crédito — novo fluxo dois blocos (Fernanda coordena)</li>
+          <li class="task"><span class="tic ic-f">○</span>Reunião de Líderes — roteiro fixo D-3 em vigor</li>
+          <li class="task"><span class="tic ic-f">○</span>Todos os grupos de e-mail atualizados e operando no novo modelo</li>
+        </ul>
+        <div class="tdeliv">✅ <strong>Entregável:</strong> Governança em vigor · primeiros ritos no novo modelo · atas padrão</div>
+      </div>
+    </div>
+
+    <!-- E9 -->
+    <div class="tli">
+      <div class="tdot"></div>
+      <div class="tbox">
+        <div class="thead">
+          <div class="ttitle"><span class="tphase">Etapa 9</span>Lançamento para as Agências</div>
+          <span class="tdate td-next">Ago/2026</span>
+        </div>
+        <ul class="tasks">
+          <li class="task"><span class="tic ic-f">○</span>Apresentar o Guia nos ritos fixos de alinhamento (Alinhamento NE–Agências + Café de Negócios)</li>
+          <li class="task"><span class="tic ic-f">○</span>Comunicar as regras de videoconferência (4h/mês, janela 10–20)</li>
+          <li class="task"><span class="tic ic-f">○</span>Apresentar o processo de entrada em fóruns e atualização de agendas</li>
+          <li class="task"><span class="tic ic-f">○</span>Confirmar grupos de e-mail das agências revisados e atualizados</li>
+        </ul>
+        <div class="tdeliv">📢 <strong>Entregável:</strong> Agências sensibilizadas · grupos atualizados · ritos de agência em vigor</div>
+      </div>
+    </div>
+
+    <!-- E10 -->
+    <div class="tli">
+      <div class="tdot"></div>
+      <div class="tbox">
+        <div class="thead">
+          <div class="ttitle"><span class="tphase">Etapa 10</span>Encerramento, Quiz e 1ª Revisão</div>
+          <span class="tdate td-next">Set/2026</span>
+        </div>
+        <ul class="tasks">
+          <li class="task"><span class="tic ic-f">○</span>Aplicar Quiz de Governança com todos os líderes</li>
+          <li class="task"><span class="tic ic-f">○</span>Coletar feedback via canal de dúvidas no Service</li>
+          <li class="task"><span class="tic ic-f">○</span>Revisão formal do Guia (90 dias após go-live)</li>
+          <li class="task"><span class="tic ic-f">○</span>Revisão semestral dos grupos de e-mail e agendas recorrentes</li>
+          <li class="task"><span class="tic ic-f">○</span>Arquivar projeto + agendar próxima revisão anual do Guia</li>
+        </ul>
+        <div class="tdeliv">🏁 <strong>Entregável:</strong> Relatório de encerramento · resultados do quiz · grupos revisados · próxima revisão agendada</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CHANGE MANAGEMENT -->
+<section class="sec" id="change">
+  <p class="sec-lbl">Gestão de Mudança</p>
+  <h2 class="sec-title">Change Management — 5 Fases Progressivas</h2>
+  <div class="alert green">
+    <span class="al-icon">🔄</span>
+    <div class="al-text"><strong>Premissa:</strong> A mudança não é imposta — ela é construída em camadas, do topo para a base, com validação em cada etapa. A norma não existe para punir: existe para liberar energia de decisão para quem deve decidir.</div>
+  </div>
+  <div class="phases-grid">
+
+    <div class="phase-card">
+      <div class="phase-num">1</div>
+      <div class="phase-tag">Fase 1</div>
+      <div class="phase-title">Normatização</div>
+      <ul class="phase-list">
+        <li>Redação da <strong>Norma Local Unicred Eleva</strong> — Ritos e Governança</li>
+        <li>Unificação de normativos, processos e registros existentes</li>
+        <li>Aprovação formal pela Diretoria (reunião de validação)</li>
+        <li>Versão PDF para publicação oficial no portal</li>
+        <li><strong>Responsável:</strong> Assessoria + Jurídico · <strong>Prazo:</strong> 30/05</li>
+      </ul>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-num">2</div>
+      <div class="phase-tag">Fase 2</div>
+      <div class="phase-title">Alinhamento do Topo</div>
+      <ul class="phase-list">
+        <li>Publicação direcionada ao Núcleo Executivo</li>
+        <li>Briefing individual com Fernanda (Comitê de Crédito)</li>
+        <li>Alinhamento com GP (treinamentos, imersão)</li>
+        <li>Alinhamento com Marketing / áreas (pontos focais Unitalks)</li>
+        <li>Alinhamento com Jurídico (fluxo de assinaturas)</li>
+        <li><strong>Responsável:</strong> Geovani / Daiane · <strong>Prazo:</strong> 30/05</li>
+      </ul>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-num">3</div>
+      <div class="phase-tag">Fase 3</div>
+      <div class="phase-title">Transição Gradual</div>
+      <ul class="phase-list">
+        <li>Reuniões com lideranças imediatas de cada área</li>
+        <li>Acomodação e ajuste das novas agendas e fluxos de pauta</li>
+        <li>Demo presencial / online do Service para líderes</li>
+        <li>Distribuição dos templates de ata e roteiro de líderes</li>
+        <li>Esclarecimento de dúvidas em sessão Q&A</li>
+        <li><strong>Responsável:</strong> Daiane + Geovani · <strong>Prazo:</strong> 02–03/06</li>
+      </ul>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-num">4</div>
+      <div class="phase-tag">Fase 4</div>
+      <div class="phase-title">Comunicação Geral</div>
+      <ul class="phase-list">
+        <li>Comunicado amplo assinado pela Diretoria</li>
+        <li>Publicação visual dos 22 ritos no portal</li>
+        <li>E-mail / notificação para todos os colaboradores</li>
+        <li>Norma Local acessível no portal (PDF + link Service)</li>
+        <li>Templates disponíveis para download</li>
+        <li><strong>Responsável:</strong> Daiane + Marketing · <strong>Prazo:</strong> 04–05/06</li>
+      </ul>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-num">5</div>
+      <div class="phase-tag">Fase 5</div>
+      <div class="phase-title">Feedback e Alinhamento</div>
+      <ul class="phase-list">
+        <li><strong>Quiz de Governança</strong> aplicado a todos os líderes</li>
+        <li>Canal aberto para dúvidas e correção de percurso (via Service)</li>
+        <li>Monitoramento do uso do Service nas 3 primeiras semanas</li>
+        <li>Análise dos primeiros chamados (padrões, erros, exceções)</li>
+        <li>Revisão formal da norma em 90 dias (agosto/2026)</li>
+        <li><strong>Responsável:</strong> Daiane / Geovani · <strong>Prazo:</strong> Jun–Ago/2026</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMUNICAÇÃO -->
+<section class="sec dark" id="comm">
+  <p class="sec-lbl">Plano de Comunicação, Sensibilização e Cocriação</p>
+  <h2 class="sec-title">Comunicação em 4 Fases — Nos Próprios Fóruns Existentes</h2>
+  <div class="alert dark-green">
+    <span class="al-icon">💡</span>
+    <div class="al-text"><strong>Premissa:</strong> A comunicação e a cocriação do projeto ocorrem utilizando os fóruns já existentes — sem criar reuniões extras. Cada fase usa o rito natural do público-alvo para apresentar, validar e disseminar a proposta. O Guia de Governança Interna é o instrumento central de toda a comunicação.</div>
+  </div>
+  <br>
+
+  <!-- FASES -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:28px">
+
+    <div style="background:rgba(255,255,255,.05);border:1px solid rgba(0,168,120,.3);border-top:4px solid var(--g400);border-radius:12px;padding:20px">
+      <div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--g300);margin-bottom:6px">Fase 1</div>
+      <div style="font-size:14px;font-weight:700;color:var(--white);margin-bottom:8px">Aprovação pela Diretoria</div>
+      <div style="font-size:11.5px;color:var(--g200);line-height:1.6;margin-bottom:10px">Proposta apresentada e aprovada na DIREX. A Diretoria delibera sobre o escopo, os fóruns, as regras e o plano de implantação.</div>
+      <div style="font-size:11px;font-weight:600;color:var(--amber)">🏛 Fórum: DIREX</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:3px">Semana de 26–28/05</div>
+    </div>
+
+    <div style="background:rgba(255,255,255,.05);border:1px solid rgba(0,168,120,.3);border-top:4px solid var(--g400);border-radius:12px;padding:20px">
+      <div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--g300);margin-bottom:6px">Fase 2</div>
+      <div style="font-size:14px;font-weight:700;color:var(--white);margin-bottom:8px">Transmissão aos Líderes do Núcleo</div>
+      <div style="font-size:11.5px;color:var(--g200);line-height:1.6;margin-bottom:10px">Proposta aprovada transmitida e validada com os líderes do Núcleo Executivo. Espaço para ajustes e cocriação antes da disseminação.</div>
+      <div style="font-size:11px;font-weight:600;color:var(--amber)">🏛 Fórum: Reunião de Líderes NE</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:3px">02–03/06</div>
+    </div>
+
+    <div style="background:rgba(255,255,255,.05);border:1px solid rgba(0,168,120,.3);border-top:4px solid var(--g400);border-radius:12px;padding:20px">
+      <div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--g300);margin-bottom:6px">Fase 3</div>
+      <div style="font-size:14px;font-weight:700;color:var(--white);margin-bottom:8px">Compartilhamento com os Times do Núcleo</div>
+      <div style="font-size:11.5px;color:var(--g200);line-height:1.6;margin-bottom:10px">Cada diretor compartilha a proposta com o time de sua área nas reuniões de área (MKT, GP, Operações, Negócios). Sensibilização e alinhamento interno.</div>
+      <div style="font-size:11px;font-weight:600;color:var(--amber)">🏛 Fóruns: Reuniões de Área</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:3px">Semana de 02–06/06</div>
+    </div>
+
+    <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,165,35,.3);border-top:4px solid var(--amber);border-radius:12px;padding:20px">
+      <div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:6px">Fase 4 · Lançamento</div>
+      <div style="font-size:14px;font-weight:700;color:var(--white);margin-bottom:8px">Lançamento Oficial para as Agências</div>
+      <div style="font-size:11.5px;color:var(--g200);line-height:1.6;margin-bottom:10px">Comunicação oficial e sensibilização para todas as agências. Utilização dos ritos fixos de alinhamento (Alinhamento NE–Agências e Café de Negócios).</div>
+      <div style="font-size:11px;font-weight:600;color:var(--amber)">🏛 Fóruns: Alinhamento NE + Café de Negócios</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:3px">2ª quinzena de junho</div>
+    </div>
+
+  </div>
+
+  <!-- CANAIS E MÍDIAS -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px">
+
+    <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:22px">
+      <div style="font-size:13px;font-weight:700;color:var(--g300);margin-bottom:14px">📡 Canais de Comunicação</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:rgba(255,255,255,.7)"><span style="width:8px;height:8px;border-radius:50%;background:var(--g400);flex-shrink:0"></span>E-mail corporativo — comunicados oficiais e convites</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:rgba(255,255,255,.7)"><span style="width:8px;height:8px;border-radius:50%;background:var(--g400);flex-shrink:0"></span>Portal interno — publicação do Guia e documentos</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:rgba(255,255,255,.7)"><span style="width:8px;height:8px;border-radius:50%;background:var(--g400);flex-shrink:0"></span>SharePoint — repositório oficial e acesso permanente</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:rgba(255,255,255,.7)"><span style="width:8px;height:8px;border-radius:50%;background:var(--g400);flex-shrink:0"></span>ServiceNow — base de conhecimento e canal de dúvidas</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:rgba(255,255,255,.7)"><span style="width:8px;height:8px;border-radius:50%;background:var(--amber);flex-shrink:0"></span>Reuniões de alinhamento com agências (ritos fixos)</div>
+      </div>
+    </div>
+
+    <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:22px">
+      <div style="font-size:13px;font-weight:700;color:var(--g300);margin-bottom:14px">🎨 Mídias e Instrumentos</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:rgba(255,255,255,.7)"><span style="width:8px;height:8px;border-radius:50%;background:var(--g400);flex-shrink:0"></span>Textos institucionais — comunicados, e-mails e resumos</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:rgba(255,255,255,.7)"><span style="width:8px;height:8px;border-radius:50%;background:var(--g400);flex-shrink:0"></span>Organogramas — estrutura e fluxos visuais</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:rgba(255,255,255,.7)"><span style="width:8px;height:8px;border-radius:50%;background:var(--amber);flex-shrink:0"></span><strong style="color:var(--amber)">Guia de Governança Interna</strong> — instrumento principal</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:rgba(255,255,255,.7)"><span style="width:8px;height:8px;border-radius:50%;background:var(--g400);flex-shrink:0"></span>Mapa visual dos 22 ritos — referência rápida</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:rgba(255,255,255,.7)"><span style="width:8px;height:8px;border-radius:50%;background:var(--g400);flex-shrink:0"></span>Templates de ata e roteiro de líderes</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- VALIDADE E CURADORIA -->
+  <div style="background:rgba(245,166,35,.08);border:1px solid rgba(245,166,35,.25);border-left:4px solid var(--amber);border-radius:10px;padding:16px 20px;display:flex;align-items:flex-start;gap:12px">
+    <span style="font-size:16px;flex-shrink:0">📅</span>
+    <div>
+      <div style="font-size:13px;font-weight:700;color:var(--amber);margin-bottom:6px">Validade e Curadoria do Guia</div>
+      <div style="font-size:12px;color:var(--g200);line-height:1.7">O <strong style="color:var(--white)">Guia de Governança Interna</strong> tem validade de <strong style="color:var(--white)">1 ano</strong>, com necessidade de atualização mínima anual. A <strong style="color:var(--white)">responsabilidade de curadoria é da Assessoria Executiva</strong> — que deve revisar, atualizar e republicar o documento ao fim de cada ciclo, incorporando as deliberações e ajustes aprovados pela Diretoria.</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- SERVICE / ASSESSORIA -->
+<section class="sec alt" id="service">
+  <p class="sec-lbl">Assessoria Executiva no Service</p>
+  <h2 class="sec-title">Como montar o perfil — Guia completo e checklist</h2>
+  <div class="alert amber">
+    <span class="al-icon">⚠️</span>
+    <div class="al-text"><strong>Prioridade imediata:</strong> O Service é a espinha dorsal do novo modelo. Deve estar configurado, testado e em staging antes da Reunião de Comunicação (02/06). Daiane inicia a configuração esta semana.</div>
+  </div>
+  <div class="srv-grid">
+
+    <div class="srv-card">
+      <div class="sc-title"><div class="sc-icon">👤</div>Dados do Perfil da Fila</div>
+      <div class="sc-lbl">Configurações básicas</div>
+      <ul class="sc-list">
+        <li><strong>Nome da fila:</strong> Assessoria Executiva — Agenda Diretoria</li>
+        <li><strong>Responsável principal:</strong> Daiane Haiduck da Silva</li>
+        <li><strong>Responsável backup:</strong> a definir (obrigatório)</li>
+        <li><strong>Visibilidade:</strong> Toda a cooperativa</li>
+        <li><strong>Horário:</strong> Segunda a sexta, 8h às 17h</li>
+        <li><strong>SLA resposta:</strong> 1 dia útil (confirmação de recebimento)</li>
+        <li><strong>SLA resolução:</strong> 3 dias úteis (confirmar / negar / redirecionar)</li>
+        <li><strong>Mensagem padrão D-15 violado:</strong> Retorno automático com orientação</li>
+      </ul>
+    </div>
+
+    <div class="srv-card">
+      <div class="sc-title"><div class="sc-icon">📋</div>Formulário do Chamado</div>
+      <div class="sc-lbl">Campos obrigatórios ao abrir ticket</div>
+      <ul class="sc-list">
+        <li><strong>Tipo:</strong> Agenda regular / Excepcionalidade (seleção)</li>
+        <li><strong>Fórum pretendido:</strong> DIREX / CONSAD / COMEX / Bilateral</li>
+        <li><strong>Tema / Pauta:</strong> texto livre (mín. 50 caracteres)</li>
+        <li><strong>Área solicitante:</strong> seleção da lista de áreas</li>
+        <li><strong>Data pretendida:</strong> campo data (validação D-15 automática)</li>
+        <li><strong>Responsável pela apresentação:</strong> nome do apresentador</li>
+        <li><strong>Documentos de suporte:</strong> upload (opcional)</li>
+        <li><strong>Categoria de exceção:</strong> visível apenas se "Excepcionalidade"</li>
+      </ul>
+    </div>
+
+    <div class="srv-card">
+      <div class="sc-title"><div class="sc-icon">⚡</div>Categorias de Excepcionalidade</div>
+      <div class="sc-lbl">Motivos válidos para solicitação com D &lt; 15</div>
+      <div class="exc-chips">
+        <span class="chip">💳 Crédito nulo ou negativo</span>
+        <span class="chip">📉 Dação em pagamento</span>
+        <span class="chip">📉 Consolidação fora da norma</span>
+        <span class="chip">👥 Desligamento de colaborador</span>
+        <span class="chip">🤝 Entrevista com Diretoria</span>
+        <span class="chip">🏆 Patrocínio — presidência</span>
+        <span class="chip">🏆 Patrocínio — conselheiro</span>
+        <span class="chip">🏦 Patrocínio — outra cooperativa</span>
+        <span class="chip">📐 Alçada gerente do núcleo</span>
+        <span class="chip">📄 Assinatura urgente — Jurídico</span>
+      </div>
+    </div>
+
+    <div class="srv-card">
+      <div class="sc-title"><div class="sc-icon">🔄</div>Fluxo Operacional do Chamado</div>
+      <div class="sc-lbl">Passo a passo após abertura</div>
+      <div class="flow">
+        <div class="fstep"><div class="fnum">1</div><div class="ftxt">Solicitante abre chamado no Service (formulário preenchido)</div></div>
+        <div class="fstep"><div class="fnum">2</div><div class="ftxt"><strong>Daiane</strong> recebe notificação e avalia em até 1 dia útil</div></div>
+        <div class="fstep"><div class="fnum">3</div><div class="ftxt">Rito regular disponível → redireciona para fórum correto (sem nova agenda)</div></div>
+        <div class="fstep"><div class="fnum">4</div><div class="ftxt">Excepcionalidade válida → consulta Diretoria e confirma data</div></div>
+        <div class="fstep"><div class="fnum">5</div><div class="ftxt">D-15 não respeitado → chamado retornado com orientação automática</div></div>
+        <div class="fstep"><div class="fnum">6</div><div class="ftxt">Jurídico — assinatura urgente → triagem imediata por categoria sinalizada</div></div>
+        <div class="fstep"><div class="fnum">7</div><div class="ftxt">Confirmação no Service + convite via Atlas para a reunião</div></div>
+        <div class="fstep"><div class="fnum">8</div><div class="ftxt">Pós-reunião: ata registrada no Atlas → chamado encerrado no Service</div></div>
+      </div>
+    </div>
+
+    <div class="srv-card full">
+      <div class="sc-title"><div class="sc-icon">✅</div>Checklist de Configuração — Tudo pronto até 02/06</div>
+      <div class="sc-lbl">12 itens técnicos e operacionais</div>
+      <div class="checklist">
+        <div class="cli">Criar a fila "Assessoria Executiva — Agenda Diretoria" no Service</div>
+        <div class="cli">Configurar campos do formulário (obrigatórios e condicionais)</div>
+        <div class="cli">Incluir lista de excepcionalidades como seleção múltipla</div>
+        <div class="cli">Configurar validação automática D-15 (alerta se data &lt; 15 dias)</div>
+        <div class="cli">Configurar SLAs: 1 DU resposta / 3 DU resolução</div>
+        <div class="cli">Definir e cadastrar responsável backup obrigatório</div>
+        <div class="cli">Ativar notificações automáticas por e-mail para Daiane</div>
+        <div class="cli">Criar mensagem automática de confirmação de recebimento</div>
+        <div class="cli">Criar mensagem de retorno para chamados fora do prazo D-15</div>
+        <div class="cli">Integrar encerramento de chamado com link de ata no Atlas</div>
+        <div class="cli">Testar fluxo completo: 3 chamados simulados (regular, exceção, D-15 violado)</div>
+        <div class="cli">Publicar link do Service no portal junto com a Norma Local</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <span class="ft">Projeto Governança Unicred Eleva 2026/2027 · Versão 3.0 — Escopo Definitivo · Documento de uso interno</span>
+  <span class="ft">Atualizado em 19/05/2026 · Go-live: 06/06/2026</span>
+</footer>
+
+<script>
+// NAV scroll tracking
+const secs=['hero','w2h','timeline','ritos','change','comm','service'];
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const i=secs.indexOf(e.target.id);
+      document.querySelectorAll('.ni').forEach((n,j)=>n.classList.toggle('on',i===j));
+    }
+  });
+},{threshold:.25});
+secs.forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el);});
+
+function goTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});}
+
+// 5W2H editable
+function addItem(listId){
+  const ul=document.getElementById(listId);
+  const li=document.createElement('li');
+  li.className='ei';
+  li.innerHTML='<span class="et" contenteditable spellcheck="false">Novo item</span>';
+  ul.appendChild(li);
+  const s=li.querySelector('.et');
+  s.focus();
+  const r=document.createRange();
+  r.selectNodeContents(s);
+  window.getSelection().removeAllRanges();
+  window.getSelection().addRange(r);
+}
+document.addEventListener('keydown',e=>{
+  if(!e.target.classList.contains('et')) return;
+  if(e.key==='Backspace'&&e.target.textContent===''){
+    const li=e.target.closest('.ei');
+    if(li&&li.parentElement.children.length>1){e.preventDefault();li.remove();}
+  }
+  if(e.key==='Enter'){
+    e.preventDefault();
+    const li=e.target.closest('.ei');
+    const newLi=document.createElement('li');
+    newLi.className='ei';
+    newLi.innerHTML='<span class="et" contenteditable spellcheck="false"></span>';
+    li.after(newLi);
+    newLi.querySelector('.et').focus();
+  }
+});
+</script>
+</body>
+</html>
